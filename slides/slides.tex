@@ -1,0 +1,159 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\graphicspath{{../outputs/figures/}}
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{muted}{HTML}{6B7280}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\color{muted}\scriptsize Climate Risk Analyst $\cdot$ Steel Climate VaR \quad \insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.5em}}
+\newcommand{\key}[1]{{\color{accent}\bfseries #1}}
+
+\title{Pricing the Blast Furnace}
+\subtitle{How much of steelmakers' earnings would a carbon price absorb?}
+\author{Tan Yildirim \and Can Oktay \and Deha Tanaci}
+\institute{ESSEC -- Research \& Emerging Topics in Data Science: Climate Risks\\Role: Climate Risk Analyst}
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% 2
+\begin{frame}{The question a lender is asking}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item Steel $\approx$ 7\% of global energy CO$_2$; 72\% of capacity is coal-based blast furnace.
+\item Carbon prices are reaching steel: EU ETS + CBAM from 2026, China's ETS since 2025.
+\item A bank or investor needs one number per company: \textbf{what share of EBITDA does the carbon bill eat?}
+\end{itemize}
+\column{0.42\textwidth}
+\vspace{0.4em}
+\begin{block}{Our value proposition}
+A reproducible, plant-level \textbf{Climate VaR} for the 20 largest steel groups at USD 50 / 100 / 150 per tCO$_2$, with honest uncertainty bands, to set credit limits and engagement priorities.
+\end{block}
+\end{columns}
+\end{frame}
+
+% 3
+\begin{frame}{From 1,293 plants to a company risk number}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\small
+\begin{enumerate}\setlength\itemsep{0.4em}
+\item \textbf{Plants} -- GEM Global Iron \& Steel Tracker (Sept 2026): capacity, route, status, owners.
+\item \textbf{Production} = capacity $\times$ utilisation (from 386 reporting plants) $\times$ calibration to worldsteel.
+\item \textbf{Emissions} = production $\times$ route factor (BF-BOF 2.34, DRI-EAF 1.47, scrap-EAF 0.69 t/t).
+\item \textbf{Companies} -- equity-share aggregation, rolled up to groups.
+\item \textbf{Climate VaR} = $\dfrac{E\cdot P\cdot(1-\text{pass-through})}{\text{production}\cdot\text{price}\cdot\text{margin}}$
+\end{enumerate}
+\column{0.48\textwidth}
+\includegraphics[width=\linewidth]{fig_capacity_mix.png}
+\end{columns}
+\end{frame}
+
+% 4
+\begin{frame}{Can we trust it? Validated three ways}
+\begin{columns}[c]
+\column{0.45\textwidth}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item \textbf{Sector:} 1.96 vs.\ 1.92 tCO$_2$/t (worldsteel 2024), +2\%.
+\item \textbf{Companies:} out-of-sample (LOO) \key{$R^2 = 0.72$} on 19 groups, median error 19\%.
+\item \textbf{Back-test:} simple trends missed 2 of 5 recent years $\Rightarrow$ we project bottom-up from the capacity pipeline, not from a trend.
+\end{itemize}
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{fig_validation.png}
+\end{columns}
+\end{frame}
+
+% 5
+\begin{frame}{The sector bill exceeds sector earnings}
+\centering
+\vspace{0.3em}
+\begin{tabular}{lccc}
+\toprule
+2030, baseline pipeline & \textbf{USD 50/t} & \textbf{USD 100/t} & \textbf{USD 150/t}\\
+\midrule
+Net carbon bill (USD bn) & 144 & \key{287} & 431\\
+\quad 90\% interval & 100--187 & 199--374 & 299--561\\[2pt]
+Climate VaR (\% of EBITDA) & 103\% & \key{205\%} & 308\%\\
+Top-20 groups with CVaR $>$ 100\% & 18 & 19 & 20\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.2em}
+\begin{itemize}
+\item 2030 emissions: 3.99 Gt (90\%: 3.57--4.47); \emph{very likely} (92\%) above 2025 without retirements.
+\item Even at the \emph{Current policies} price, the median group pays more than it earns.
+\end{itemize}
+\end{frame}
+
+% 6
+\begin{frame}{Route mix, not size, decides who is exposed}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{fig_var_bubble.png}
+\column{0.38\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.5em}
+\item BF-heavy (Baowu, Ansteel, JSW, Jianlong): \textbf{CVaR $\approx$ 240--250\%} at USD 100.
+\item ArcelorMittal 220\%, Nippon 226\%, Hyundai 198\%.
+\item \textbf{Nucor (all-EAF): 83\%} -- the only one below 100\%.
+\item Baowu's bill $>$ ArcelorMittal's in 81\% of draws.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 7
+\begin{frame}{Break-even: a blast furnace stops earning at about USD 40/t}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\includegraphics[width=\linewidth]{fig_breakeven.png}
+\column{0.42\textwidth}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item Carbon price that wipes out EBITDA per tonne:\\
+BF-BOF \key{USD 39} $\cdot$ DRI-EAF USD 62 $\cdot$ scrap-EAF \textbf{USD 132}.
+\item Retiring 30\% of BF capacity (S1) cuts the 2030 bill by $\approx$ USD 45 bn at USD 100.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 8
+\begin{frame}{How sure are we -- and what to challenge}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{fig_uncertainty.png}
+\column{0.46\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.5em}
+\item One band per scenario -- the pathway gap (0.63 Gt) is as wide as the statistical band (0.90 Gt).
+\item Emissions range: \textbf{emission factors} (fixing them cuts width by 64\%).
+\item CVaR range: \textbf{EBITDA margin} (32\%) and \textbf{pass-through} (20\%) -- challenge these, not the plant data.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 9
+\begin{frame}{Recommendations for investors and lenders}
+\begin{enumerate}\setlength\itemsep{0.9em}
+\item \textbf{Size limits on the tail:} use the 95th-percentile CVaR under USD 150 -- the median understates it by $\approx$ 60\%.
+\item \textbf{Re-weight by route mix:} overweight EAF / DRI producers, underweight BF-heavy groups.
+\item \textbf{Covenant the transition:} new loans to BF-heavy groups tied to a funded BF $\to$ EAF/DRI plan.
+\item \textbf{Engage on pass-through:} CBAM-protected sales cut the bill; export-exposed BF capacity is the riskiest.
+\end{enumerate}
+\vspace{0.6em}
+{\small\color{muted} Limits: route-average emission factors, EBITDA proxy, one global carbon price, 26\% attribution error. Code, data and dashboard: \texttt{python main.py}.}
+\end{frame}
+
+\end{document}

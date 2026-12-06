@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../outputs/figures/}{figures/}}
+\setlength{\parskip}{2pt}
+
+\title{\vspace{-1.2cm}\textbf{Pricing the Blast Furnace: A Plant-Level Climate Value-at-Risk\\for the Global Steel Industry under Carbon-Price Scenarios}}
+\author{Tan Yildirim (B00822334) \quad Can Oktay (B00818187) \quad Deha Tanaci (B00822530)\\
+\small ESSEC Business School -- Research and Emerging Topics in Data Science: Climate Risks (Fall 2026)\\
+\small Role: \textbf{Climate Risk Analyst} \quad Code: \texttt{main.py} in the project repository}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\begin{abstract}
+\noindent
+Steel emits about 7\% of global energy-related CO$_2$, mostly from coal-based blast furnaces. We estimate how much of steelmakers' earnings a carbon price would absorb. Starting from 1{,}293 plants in the Global Iron and Steel Tracker (GEM, September 2026), we build a 2020--2030 plant-year panel, estimate production as capacity $\times$ utilisation, emissions as production $\times$ route emission factor, calibrate each year to worldsteel output, and aggregate to companies by equity share. The model reproduces the 2024 sector intensity (1.96 vs.\ 1.92 tCO$_2$/t) and explains 72\% of the cross-company variance in reported output out of sample. A 5{,}000-draw Monte Carlo propagates utilisation, coverage, emission-factor and financial uncertainty. Under the baseline capacity pipeline, 2030 emissions are 3.99~Gt (90\% interval 3.57--4.47), and the sector's net carbon bill is USD 144 / 287 / 431~bn at USD 50 / 100 / 150 per tonne, i.e.\ 103\% / 205\% / 308\% of a sector EBITDA proxy. 19 of the 20 largest producers would see the bill exceed EBITDA at USD 100; the only exception is the scrap-based Nucor.
+\end{abstract}
+
+\section{Introduction and question}
+Carbon pricing is spreading to heavy industry: the EU ETS phases out free allocation for steel from 2026 alongside the Carbon Border Adjustment Mechanism, and China extended its national ETS to steel in 2025. For a lender or an equity investor, the question is not only \emph{how much} a company emits but \emph{how large the carbon bill is relative to what the company earns}. As Climate Risk Analysts, we ask: \textbf{for the 20 largest steel groups, what share of EBITDA would a carbon price of USD 50, 100 or 150/tCO$_2$ absorb in 2030, and how confident can we be in that number?} The three prices follow the order of magnitude of the NGFS \emph{Current policies}, \emph{Delayed transition} and \emph{Net Zero 2050} pathways \cite{ngfs}. We follow the course methodology \cite{saleh}: an operational plant dataset, production from capacity and utilisation, emissions from emission factors, ownership aggregation, calibration against official statistics, and projections with explicit uncertainty \cite{ipcc,hs}. Blast furnaces dominate sector emissions \cite{iea}.
+
+\section{Data}
+\begin{itemize}
+\item \textbf{GEM Global Iron and Steel Tracker} (GIST, Sept.\ 2026 V1, CC BY 4.0) \cite{gem}: 1{,}293 plants, 1{,}578 unit-level capacity rows with status and start/retirement years, production technology, parent companies with ownership shares, and reported production for a subset of plants (386 plants, 1{,}222 plant-years, 31.6\% of 2024 world output).
+\item \textbf{worldsteel}, \emph{World Steel in Figures 2026} \cite{worldsteel}: world crude-steel production 2010--2025, route CO$_2$ intensities for 2024 (BF-BOF 2.34, DRI-EAF 1.47, scrap-EAF 0.69, average 1.92~tCO$_2$/t) and the top-company production ranking for 2025 (validation).
+\end{itemize}
+Each unit is mapped to one of four routes: BF-BOF (blast furnace / basic oxygen or open hearth), DRI-EAF, scrap-EAF (EAF or induction furnace without DRI) and Other. A plant is active in year $t$ if its start year $\le t <$ its retirement year; units under construction enter at their announced start, announced units with no date are excluded. Schemas are validated with \texttt{pandera}; direct parents are rolled up to groups (e.g.\ Baoshan, WISCO, Masteel $\to$ China Baowu). In 2025 the panel holds 2{,}232~Mt of capacity, of which 71.8\% is BF-BOF; 2{,}400~Mt in 2030.
+
+\section{Methodology and quantitative model}
+\textbf{Production and emissions.} For plant $p$, route $\tau$ and year $t$, with capacity $K_{p\tau t}$, route utilisation $u_\tau$ and calibration factor $k_t$:
+\begin{equation}
+Q_{p\tau t} = K_{p\tau t}\,u_\tau\,k_t, \qquad E_{p\tau t} = Q_{p\tau t}\,\mathrm{EF}_\tau ,
+\end{equation}
+where $u_\tau = \sum_{p,t} Q^{\text{rep}}_{p\tau t} / \sum_{p,t} K_{p\tau t}$ is pooled over plant-years with reported output (BF-BOF 0.78, DRI-EAF 0.72, scrap-EAF 0.65), and $k_t = Q^{\text{ws}}_t / \sum_{p,\tau} K_{p\tau t}u_\tau$ closes the gap with worldsteel output ($k_t \in [1.10, 1.16]$, 2020--2025). $k_t>1$ reflects capacity missing from the tracker (small plants, mostly in China). Company figures use equity shares $s_{pc}$: $E_{ct} = \sum_p s_{pc}\sum_\tau E_{p\tau t}$.
+
+\textbf{Climate VaR.} With carbon price $P$, cost pass-through $\theta$, steel price $S$ and EBITDA margin $m$:
+\begin{equation}
+C_c = E_c\,P\,(1-\theta), \qquad \text{EBITDA}_c = Q_c\,S\,m, \qquad \text{CVaR}_c = \frac{C_c}{\text{EBITDA}_c}\times 100\% .
+\end{equation}
+CVaR is the share of annual EBITDA absorbed by the net carbon bill; we report its median and its 95th percentile (the tail a risk committee should size on). Setting $C_c=\text{EBITDA}_c$ per tonne gives the \emph{break-even carbon price} of a route, $P^*_\tau = S\,m / (\mathrm{EF}_\tau(1-\theta))$.
+
+\textbf{Uncertainty} (Session 4 taxonomy). \emph{Epistemic}: $u_\tau$ by bootstrap over plants \cite{efron} (not plant-years, which are correlated); emission-factor multipliers drawn from triangular distributions around 1 (BF-BOF $[0.85,1.20]$, DRI-EAF $[0.70,1.40]$, scrap-EAF $[0.60,2.00]$, skewed upward because grid power and pig-iron charge raise EAF intensity); company attribution error, lognormal with $\sigma=0.26$, estimated from the validation residuals. \emph{Aleatoric}: $k_t\sim\mathcal N(\bar k, s_k)$ over calibration years. \emph{Financial}: $S\sim\text{Tri}(520,620,760)$~USD/t, $m\sim\text{Tri}(0.06,0.11,0.16)$, $\theta\sim\text{Tri}(0,0.25,0.60)$. \emph{Scenario}: carbon price and three physical pathways---S0 baseline (operating + under construction), S1 30\% of BF-BOF capacity retired linearly by 2030 with announced projects added, S2 demand slump (utilisation $-10\%$). Scenarios are run separately and never averaged into a probability. $N=5{,}000$ draws, seed 42; one-at-a-time sensitivity fixes each input at its median.
+
+\textbf{Validation.} (i) Sector: model intensity 1.960 vs.\ worldsteel 1.92~tCO$_2$/t in 2024 (+2\%). (ii) Companies: log modelled vs.\ reported 2025 output for 19 matched groups, slope 0.82, in-sample $R^2=0.78$, \textbf{leave-one-out $R^2=0.72$}, median absolute error 19\% (Fig.~\ref{fig:val}); Chinese groups are under-estimated, consistent with the coverage gap absorbed by $k_t$. (iii) Back-test: linear and log-linear trends fitted to 2010--2020 sector emissions put only 3 of 5 held-out years (2021--2025) inside their 90\% band ($P(X\ge2)=0.08$ under $\text{Bin}(5,0.1)$), and rolling coverage at 2--3 years is 57--67\%. Output plateaued after 2021 with China's peak, so we \textbf{project bottom-up from the capacity pipeline rather than from a trend}.
+
+\section{Results}
+\begin{table}[h]
+\centering\small
+\caption{Sector results for 2030, scenario S0 (median and 90\% interval, 5{,}000 draws).}
+\label{tab:sector}
+\begin{tabular}{lccc}
+\toprule
+ & USD 50/t & USD 100/t & USD 150/t \\
+\midrule
+Net carbon bill (USD bn) & 144 [100, 187] & 287 [199, 374] & 431 [299, 561] \\
+Sector Climate VaR (\% of EBITDA) & 103 [65, 164] & 205 [130, 328] & 308 [194, 492] \\
+Top-20 groups with median CVaR $>100\%$ & 18 & 19 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Emissions.} Central emissions fall from 3.70~Gt (2024) to 3.62~Gt (2025) and rise to 3.88~Gt in 2030 as the construction pipeline (mostly BF-BOF in India and South-East Asia) comes online; intensity barely moves (1.96 $\to$ 1.93). The Monte Carlo median is higher (3.99~Gt, 90\% [3.57, 4.47]) because the emission-factor multipliers are right-skewed: the mean exceeds the mode. It is \emph{very likely} (92\% of draws) that 2030 emissions exceed 2025 under S0, \emph{unlikely} (15\%) under S1 and \emph{about as likely as not} (46\%) under S2 (Fig.~\ref{fig:fan}). The largest scenario gap (626~Mt, S0 vs.\ S1) is comparable to the S0 interval width (902~Mt): S1's median lies below S0's 5th percentile, so the choice of pathway matters as much as statistical noise.
+
+\textbf{Financial exposure.} Table~\ref{tab:sector} gives the sector picture. At USD 100/t the net bill (USD 287~bn) is about twice the sector EBITDA proxy. Exposure is driven by route mix (Fig.~\ref{fig:bubble}): BF-heavy groups---Baowu (101~Mt, 235~MtCO$_2$, USD 17.7~bn, median CVaR 244\%), Ansteel, JSW, Jianlong---sit at 240--250\%; ArcelorMittal (220\%) and Nippon Steel (226\%) are slightly lower thanks to EAF capacity; Hyundai Steel (198\%) is lower again; and \textbf{Nucor, the only all-EAF group, is the only one below 100\%} (83\% at USD 100, 42\% at USD 50). The ranking itself is robust: Baowu's bill exceeds ArcelorMittal's in 81\% of draws. Break-even carbon prices are USD 39 (BF-BOF), 62 (DRI-EAF) and 132 (scrap-EAF) per tonne: \textbf{beyond about USD 40/t, a typical blast furnace earns nothing after carbon}, while a scrap EAF stays profitable up to the Net Zero price range.
+
+\textbf{What drives the range.} For emissions, fixing the emission factors cuts the 90\% width by 64\%; utilisation (3\%) and calibration (3\%) barely matter. For the CVaR ratio, the EBITDA margin (32\%) and cost pass-through (20\%) dominate (Fig.~\ref{fig:tornado}). The two figures a risk desk should therefore challenge are margin assumptions and pass-through, not the plant data.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\includegraphics[width=\linewidth]{fig_var_bubble.png}\caption{Company CVaR at USD 100/t vs.\ production; colour = BF-BOF share.}\label{fig:bubble}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\includegraphics[width=\linewidth]{fig_uncertainty.png}\caption{Sector emissions, one 90\% band per scenario.}\label{fig:fan}\end{subfigure}\\[2pt]
+\begin{subfigure}[t]{0.49\linewidth}\includegraphics[width=\linewidth]{fig_sensitivity.png}\caption{Sensitivity of the sector CVaR range (width cut when an input is fixed).}\label{fig:tornado}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\includegraphics[width=\linewidth]{fig_validation.png}\caption{Modelled vs.\ reported 2025 company output (log scale).}\label{fig:val}\end{subfigure}
+\caption{Main results (all figures are reproduced by \texttt{python main.py}).}
+\label{fig:main}
+\end{figure}
+
+\section{Implications for investors and lenders}
+\begin{enumerate}
+\item \textbf{Size exposure on the tail, by scenario.} A credit limit sized on the median CVaR at USD 100 understates the 95th percentile by about 60\%. Limits for BF-heavy names should use the 95th percentile under the USD 150 scenario.
+\item \textbf{Price route mix, not company size.} Within the same carbon price, CVaR ranges from 83\% (Nucor) to 245\% (Baowu, Jianlong, Jingye); the BF-BOF share of capacity explains most of that spread.
+\item \textbf{Condition financing on transition plans.} Because a BF-BOF earns nothing beyond $\sim$USD 40/t, new lending to BF-heavy groups should carry covenants on funded BF-to-EAF/DRI conversion; S1 shows that retiring 30\% of BF capacity reduces the 2030 sector bill by about USD 45~bn at USD 100/t.
+\item \textbf{Engage on pass-through.} Pass-through is the second driver of the CVaR range; CBAM-protected markets (EU) support higher pass-through than export-exposed ones.
+\end{enumerate}
+
+\section{Limitations}
+Emission factors are route averages, not measured plant data, and dominate the emissions range; EBITDA is a proxy (production $\times$ price $\times$ margin) rather than reported financials; carbon prices are applied uniformly worldwide in 2030 with no free allocation, which overstates near-term costs in many jurisdictions; the tracker misses about 10\% of capacity (absorbed by $k_t$, which spreads it pro-rata); and ownership attribution carries a 26\% log error. CVaR here is a stress ratio, not a market-implied loss quantile. Next steps: plant-level verified emissions (EU ETS, Climate TRACE), reported EBITDA, and jurisdiction-specific price paths.
+
+\vspace{-0.2cm}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{gem} Global Energy Monitor (2026). \emph{Global Iron and Steel Tracker}, September 2026 (V1) release. CC BY 4.0.
+\bibitem{worldsteel} World Steel Association (2026). \emph{World Steel in Figures 2026}. Brussels: worldsteel.
+\bibitem{ngfs} NGFS (2024). \emph{NGFS Climate Scenarios for Central Banks and Supervisors}, Phase V. Network for Greening the Financial System.
+\bibitem{ipcc} Mastrandrea, M.\,D.\ et al.\ (2010). \emph{Guidance Note for Lead Authors of the IPCC Fifth Assessment Report on Consistent Treatment of Uncertainties}. IPCC.
+\bibitem{hs} Hawkins, E.\ and Sutton, R.\ (2009). The potential to narrow uncertainty in regional climate predictions. \emph{Bulletin of the American Meteorological Society}, 90(8), 1095--1107.
+\bibitem{efron} Efron, B.\ and Tibshirani, R.\,J.\ (1993). \emph{An Introduction to the Bootstrap}. Chapman \& Hall.
+\bibitem{iea} IEA (2020). \emph{Iron and Steel Technology Roadmap}. Paris: International Energy Agency.
+\bibitem{saleh} Saleh, H.\ (2026). \emph{Research and Emerging Topics in Data Science: Climate Risks}, lecture notes and labs, ESSEC Business School.
+\end{thebibliography}
+\end{document}

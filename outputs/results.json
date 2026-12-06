@@ -1,0 +1,389 @@
+{
+  "n_simulations": 5000,
+  "data": {
+    "plants": 1293,
+    "capacity_rows": 1578,
+    "matched_plant_years": 1222,
+    "matched_plants": 386,
+    "capacity_2025_mt": 2231.688,
+    "capacity_2030_mt": 2399.768,
+    "reported_coverage_2024": 0.31587387387387383,
+    "bf_share_capacity_2025": 0.7180743903269633
+  },
+  "utilisation_matched": {
+    "BF-BOF": 0.7757,
+    "DRI-EAF": 0.7245,
+    "Scrap-EAF": 0.6536,
+    "Other": 0.7513
+  },
+  "calibration_k": {
+    "2020": 1.103,
+    "2021": 1.1589,
+    "2022": 1.1295,
+    "2023": 1.1408,
+    "2024": 1.1338,
+    "2025": 1.1129
+  },
+  "sector_baseline": {
+    "2020": {
+      "production_mt": 1883.0,
+      "emissions_mt": 3730.724,
+      "intensity": 1.981
+    },
+    "2021": {
+      "production_mt": 1963.0,
+      "emissions_mt": 3874.319,
+      "intensity": 1.974
+    },
+    "2022": {
+      "production_mt": 1889.0,
+      "emissions_mt": 3712.225,
+      "intensity": 1.965
+    },
+    "2023": {
+      "production_mt": 1904.0,
+      "emissions_mt": 3728.887,
+      "intensity": 1.958
+    },
+    "2024": {
+      "production_mt": 1887.0,
+      "emissions_mt": 3698.692,
+      "intensity": 1.96
+    },
+    "2025": {
+      "production_mt": 1849.0,
+      "emissions_mt": 3621.32,
+      "intensity": 1.959
+    },
+    "2026": {
+      "production_mt": 1911.913,
+      "emissions_mt": 3723.429,
+      "intensity": 1.947
+    },
+    "2027": {
+      "production_mt": 1990.061,
+      "emissions_mt": 3833.307,
+      "intensity": 1.926
+    },
+    "2028": {
+      "production_mt": 1991.698,
+      "emissions_mt": 3835.714,
+      "intensity": 1.926
+    },
+    "2029": {
+      "production_mt": 2006.866,
+      "emissions_mt": 3868.16,
+      "intensity": 1.927
+    },
+    "2030": {
+      "production_mt": 2012.382,
+      "emissions_mt": 3878.932,
+      "intensity": 1.928
+    }
+  },
+  "validation_intensity_2024": {
+    "model": 1.9600908988299899,
+    "worldsteel": 1.92
+  },
+  "company_validation": {
+    "n": 19,
+    "slope": 0.8185809151594574,
+    "intercept": 0.7665838669154583,
+    "r2_in_sample": 0.7799208649125764,
+    "r2_loo": 0.7190998518842787,
+    "median_abs_pct_error": 0.1901908001620396,
+    "attribution_sigma_log": 0.26013277690094766
+  },
+  "utilisation_bootstrap_90": {
+    "BF-BOF": [
+      0.750654967162046,
+      0.7999209247929199
+    ],
+    "DRI-EAF": [
+      0.6433282373152174,
+      0.80062262469761
+    ],
+    "Scrap-EAF": [
+      0.6188083073331655,
+      0.6882927185735693
+    ],
+    "Other": [
+      0.7286417196420062,
+      0.7715961844208157
+    ]
+  },
+  "sector_net_cost_2030_bn": {
+    "$50": {
+      "p05": 99.6581335249692,
+      "p25": 125.21740046292864,
+      "median": 143.5216798887434,
+      "p75": 161.3449838926213,
+      "p95": 187.1089048978589,
+      "rel_half_width": 0.30466049254956007,
+      "scenario": "Current policies ($50)"
+    },
+    "$100": {
+      "p05": 199.3162670499384,
+      "p25": 250.43480092585727,
+      "median": 287.0433597774868,
+      "p75": 322.6899677852426,
+      "p95": 374.2178097957178,
+      "rel_half_width": 0.30466049254956007,
+      "scenario": "Delayed transition ($100)"
+    },
+    "$150": {
+      "p05": 298.97440057490763,
+      "p25": 375.6522013887859,
+      "median": 430.5650396662302,
+      "p75": 484.0349516778639,
+      "p95": 561.3267146935766,
+      "rel_half_width": 0.3046604925495599,
+      "scenario": "Net Zero 2050 ($150)"
+    }
+  },
+  "sector_emissions_2030_S0": {
+    "p05": 3572.0378769542326,
+    "p25": 3808.4023340142576,
+    "median": 3993.5712220328724,
+    "p75": 4197.81033895787,
+    "p95": 4474.44136164928,
+    "rel_half_width": 0.11298201966655944
+  },
+  "sector_var_pct_2030": {
+    "$50": {
+      "p05": 64.7941405507332,
+      "p25": 85.29168205182754,
+      "median": 102.55106673763385,
+      "p75": 124.75254846490756,
+      "p95": 163.9381714915939,
+      "rel_half_width": 0.4833885891919111
+    },
+    "$100": {
+      "p05": 129.5882811014664,
+      "p25": 170.58336410365507,
+      "median": 205.1021334752677,
+      "p75": 249.50509692981512,
+      "p95": 327.8763429831878,
+      "rel_half_width": 0.4833885891919111
+    },
+    "$150": {
+      "p05": 194.38242165219958,
+      "p25": 255.8750461554826,
+      "median": 307.65320021290154,
+      "p75": 374.25764539472266,
+      "p95": 491.81451447478173,
+      "rel_half_width": 0.48338858919191124
+    }
+  },
+  "ranking": {
+    "first": "China Baowu Group",
+    "second": "ArcelorMittal",
+    "p_first_gt_second": 0.8106
+  },
+  "companies_var_gt_100_at_100": 19,
+  "companies_var_gt_100_at_50": 18,
+  "companies_var_gt_100_at_150": 20,
+  "sensitivity_sector_var": {
+    "none (all vary)": {
+      "median": 205.1021,
+      "rel_half_width": 0.4834,
+      "width_reduction_pct": 0.0
+    },
+    "Utilisation (bootstrap)": {
+      "median": 204.9599,
+      "rel_half_width": 0.4852,
+      "width_reduction_pct": -0.383
+    },
+    "Calibration factor (year-to-year)": {
+      "median": 205.1021,
+      "rel_half_width": 0.4834,
+      "width_reduction_pct": -0.0
+    },
+    "Emission factors": {
+      "median": 205.2724,
+      "rel_half_width": 0.4708,
+      "width_reduction_pct": 2.6122
+    },
+    "Steel price": {
+      "median": 204.7465,
+      "rel_half_width": 0.469,
+      "width_reduction_pct": 2.9862
+    },
+    "EBITDA margin": {
+      "median": 205.693,
+      "rel_half_width": 0.3305,
+      "width_reduction_pct": 31.6317
+    },
+    "Cost pass-through": {
+      "median": 208.2433,
+      "rel_half_width": 0.3885,
+      "width_reduction_pct": 19.6382
+    },
+    "Company attribution": {
+      "median": 205.1021,
+      "rel_half_width": 0.4834,
+      "width_reduction_pct": 0.0
+    }
+  },
+  "sensitivity_emissions": {
+    "none (all vary)": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 0.0
+    },
+    "Utilisation (bootstrap)": {
+      "rel_half_width": 0.1095,
+      "width_reduction_pct": 3.0968
+    },
+    "Calibration factor (year-to-year)": {
+      "rel_half_width": 0.11,
+      "width_reduction_pct": 2.6229
+    },
+    "Emission factors": {
+      "rel_half_width": 0.0403,
+      "width_reduction_pct": 64.3004
+    },
+    "Steel price": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 0.0
+    },
+    "EBITDA margin": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 0.0
+    },
+    "Cost pass-through": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 0.0
+    },
+    "Company attribution": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 0.0
+    }
+  },
+  "sensitivity_net_cost": {
+    "none (all vary)": {
+      "rel_half_width": 0.3047,
+      "width_reduction_pct": 0.0
+    },
+    "Utilisation (bootstrap)": {
+      "rel_half_width": 0.3057,
+      "width_reduction_pct": -0.3295
+    },
+    "Calibration factor (year-to-year)": {
+      "rel_half_width": 0.302,
+      "width_reduction_pct": 0.8646
+    },
+    "Emission factors": {
+      "rel_half_width": 0.2853,
+      "width_reduction_pct": 6.3633
+    },
+    "Steel price": {
+      "rel_half_width": 0.3047,
+      "width_reduction_pct": 0.0
+    },
+    "EBITDA margin": {
+      "rel_half_width": 0.3047,
+      "width_reduction_pct": 0.0
+    },
+    "Cost pass-through": {
+      "rel_half_width": 0.113,
+      "width_reduction_pct": 62.9154
+    },
+    "Company attribution": {
+      "rel_half_width": 0.3047,
+      "width_reduction_pct": 0.0
+    }
+  },
+  "scenarios_2030": {
+    "S0 Baseline": {
+      "emissions": {
+        "p05": 3572.0378769542326,
+        "p25": 3808.4023340142576,
+        "median": 3993.5712220328724,
+        "p75": 4197.81033895787,
+        "p95": 4474.44136164928,
+        "rel_half_width": 0.11298201966655944
+      },
+      "net_cost_100": {
+        "p05": 199.3162670499384,
+        "p25": 250.43480092585727,
+        "median": 287.0433597774868,
+        "p75": 322.6899677852426,
+        "p95": 374.2178097957178,
+        "rel_half_width": 0.30466049254956007
+      },
+      "p_above_2025": 0.9208,
+      "ipcc": "very likely"
+    },
+    "S1 Accelerated BF retirement": {
+      "emissions": {
+        "p05": 3016.704404669855,
+        "p25": 3215.1065692655975,
+        "median": 3367.7377360567302,
+        "p75": 3528.8231902271236,
+        "p95": 3759.405930363525,
+        "rel_half_width": 0.11026712646622178
+      },
+      "net_cost_100": {
+        "p05": 168.0232697740718,
+        "p25": 211.1444798039596,
+        "median": 241.9522484391291,
+        "p75": 271.68277129457124,
+        "p95": 314.9122527940298,
+        "rel_half_width": 0.3035495308838031
+      },
+      "p_above_2025": 0.1454,
+      "ipcc": "unlikely"
+    },
+    "S2 Demand slump": {
+      "emissions": {
+        "p05": 3214.83408925881,
+        "p25": 3427.5621006128317,
+        "median": 3594.214099829585,
+        "p75": 3778.0293050620826,
+        "p95": 4026.997225484353,
+        "rel_half_width": 0.11298201966655946
+      },
+      "net_cost_100": {
+        "p05": 179.38464034494456,
+        "p25": 225.39132083327152,
+        "median": 258.33902379973813,
+        "p75": 290.4209710067184,
+        "p95": 336.79602881614596,
+        "rel_half_width": 0.3046604925495599
+      },
+      "p_above_2025": 0.4596,
+      "ipcc": "about as likely as not"
+    }
+  },
+  "scenario_gap_vs_width": {
+    "largest_gap_mt": 625.8334859761421,
+    "s0_interval_width_mt": 902.4034846950476
+  },
+  "backtest": {
+    "linear": {
+      "inside": 3,
+      "of": 5,
+      "p_this_many_misses_if_calibrated": 0.08146
+    },
+    "loglinear": {
+      "inside": 3,
+      "of": 5,
+      "p_this_many_misses_if_calibrated": 0.08146
+    }
+  },
+  "backtest_rolling": {
+    "linear_h1": 0.75,
+    "linear_h2": 0.571,
+    "linear_h3": 0.667,
+    "loglinear_h1": 0.75,
+    "loglinear_h2": 0.571,
+    "loglinear_h3": 0.667
+  },
+  "history_intensity": 1.966256327282802,
+  "breakeven_usd_per_tco2": {
+    "BF-BOF": 38.9,
+    "DRI-EAF": 61.9,
+    "Scrap-EAF": 131.8,
+    "Other": 47.4
+  }
+}

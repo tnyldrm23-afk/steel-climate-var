@@ -1,0 +1,24 @@
+{
+  "source": "worldsteel, World Steel in Figures 2026 (https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf)",
+  "world_crude_steel_mt": {
+    "2010": 1435, "2011": 1540, "2012": 1563, "2013": 1654, "2014": 1676,
+    "2015": 1626, "2016": 1634, "2017": 1738, "2018": 1831, "2019": 1879,
+    "2020": 1883, "2021": 1963, "2022": 1889, "2023": 1904, "2024": 1887,
+    "2025": 1849
+  },
+  "co2_intensity_tco2_per_t_2024": {
+    "global_average": 1.92,
+    "bf_bof": 2.34,
+    "dri_eaf": 1.47,
+    "scrap_eaf": 0.69
+  },
+  "process_share_2025": {"bof": 0.694, "eaf": 0.303, "other": 0.003},
+  "top_companies_2025_mt": {
+    "China Baowu Group": 124.76, "ArcelorMittal": 63.43, "Nippon Steel Corporation": 57.78,
+    "Ansteel Group": 57.61, "HBIS Group": 42.49, "Shagang Group": 39.10, "Jianlong Group": 38.02,
+    "POSCO Holdings": 37.36, "Delong Steel": 32.03, "Tata Steel Group": 30.46,
+    "JSW Steel Limited": 30.28, "Shougang Group": 30.23, "Jingye Group": 23.91,
+    "JFE Steel Corporation": 22.69, "Hunan Steel Group": 22.60, "Nucor Corporation": 22.33,
+    "Liuzhou Steel": 21.00, "SAIL": 19.44, "Shandong Steel Group": 18.26, "Hyundai Steel": 17.95
+  }
+}

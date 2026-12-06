@@ -1,0 +1,7 @@
+model,horizon,mean,count
+linear,1,0.75,8
+linear,2,0.5714285714285714,7
+linear,3,0.6666666666666666,6
+loglinear,1,0.75,8
+loglinear,2,0.5714285714285714,7
+loglinear,3,0.6666666666666666,6
